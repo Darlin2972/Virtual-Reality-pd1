@@ -17,7 +17,7 @@ window.addEventListener("DOMContentLoaded",function() {
   //Task 5: Make  the the cylinder disappear when you click on it.  Set opacity to zero
   
 
-   cylinder.addEventListener("onclick",function(){
+   cylinder.addEventListener("click",function(){
     this.setAttribute("opacity",0);
    })
 })
