@@ -1,6 +1,6 @@
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
 let time_text, balls = [], t = 60;
-let  score_book, scores = [], s = 0;
+let s = 0, score;
 
 /* Challenge 3
    Create a variable to store score and set it to 0. 
@@ -24,15 +24,12 @@ window.addEventListener("DOMContentLoaded",function() {
     let z = rnd(-10,10);
     balls.push(new Ball(x,y,z));
   }
-  hits();
+  
   countdown();
   loop();
 })
 
-function hits(){
-score_book.setAttribute("value",`Score: ${s}`)
-s++
-}
+
 
 function countdown(){
   time_text.setAttribute("value",`Time: ${t}`);
@@ -42,7 +39,7 @@ function countdown(){
 
 function loop(){
   // Challenge 5:  Display the score in the HUD
-
+score.setAttribute("value",`Score: ${s}`);
   
   for(let ball of balls){
     ball.move();
