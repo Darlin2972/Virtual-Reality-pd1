@@ -33,7 +33,7 @@ constructor(x,y,z){
     
      this.obj.addEventListener("click",()=>{
      this.move = true;
-     this.obj.setattribute("opacity",0)
+     this.obj.setAttribute("opacity",0)
      })
 
     scene.append( this.obj )
