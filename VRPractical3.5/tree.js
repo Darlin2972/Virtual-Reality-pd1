@@ -29,7 +29,7 @@ class Tree{
   shrink(){
         if( this.hit && this.h > 0){
       this.h += this.hs;
-      this.obj.setAttribute("scale",{x:this.s,y:this.s,z:this.s});
+      this.obj.setAttribute("scale",{x:this.h,y:this.h,z:this.h});
   }
 
 }
