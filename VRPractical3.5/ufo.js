@@ -1,11 +1,9 @@
 class Ufo{
-constructor(x,y,z){
-    this.x = x;
-    this.y = y;
-    this.z = z;
-    this.move = false;
-
+constructor(x,z){
     this.obj = document.createElement("a-entity");
+    this.disappear = false;
+    this.d = 1;
+    this.ds = -0.01;
 
     let shipbody = document.createElement("a-cylinder");
     shipbody.setAttribute("position","0,4,0");
@@ -24,26 +22,18 @@ constructor(x,y,z){
     shiphead.setAttribute("side","double");
     this.obj.append( shiphead )
 
+    this.obj.setAttribute("position",{x:x,y:15,z:z});
+    scene.append( this.obj );
 
 
-    this.obj.setAttribute("interact","");
-    this.obj.setAttribute("position",{x:x, y:y, z:z});
-
-
-    
-     this.obj.addEventListener("click",()=>{
-     this.move = true;
-     this.obj.setAttribute("opacity",0);
-     })
-
-    scene.append( this.obj )
 
 
 }
 
 invade(){
-    if(this.move)
-    this.y -= this.dy;
-    this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z})
-}
+    if( this.disappear && this.d > 0){
+      this.d += this.ds;
+      this.obj.setAttribute("opacity",{x:this.d,y:this.d,z:this.d});
+        }
+    }
 }

@@ -1,5 +1,5 @@
 class Tree{
-  constructor(x,y,z){
+  constructor(x,z){
     this.obj = document.createElement("a-entity");
     this.hit = true;
     this.h = 1;
@@ -25,7 +25,6 @@ class Tree{
         if( this.hit && this.h > 0){
       this.h += this.hs;
       this.obj.setAttribute("scale",{x:this.h,y:this.h,z:this.h});
+    }
   }
-
-}
 }

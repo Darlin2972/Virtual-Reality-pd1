@@ -1,5 +1,6 @@
 let rnd = (l,u) => Math.random() * (u-l) + l
 let scene, camera, bullet, trees = [];
+let ufos = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
@@ -9,10 +10,18 @@ window.addEventListener("DOMContentLoaded",function() {
     bullet = new Bullet();
   } 
   for(let i = 0; i < 20; i++){
-    let x = rnd(-10,10);
-    let z = rnd(-10,10);
+    let x = rnd(-30,30);
+    let z = rnd(-30,30);
     trees.push(new Tree(x,z));
   }
+
+    for(let i = 0; i < 20; i++){
+    let x = rnd(-30,30);
+    let z = rnd(-30,30);
+    ufos.push(new Ufo(x,z));
+  }
+
+
   setTimeout(loop,100);
 })
 
@@ -26,6 +35,12 @@ function loop(){
   for(let tree of trees){
     if(bullet && distance (tree.obj,bullet.obj)<1){
       tree.shrink();
+    }
+  }
+
+    for(let ufo of ufos){
+    if(bullet && distance (ufo.obj,bullet.obj)<1){
+      ufo.invade();
     }
   }
   if(bullet){
