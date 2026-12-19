@@ -17,13 +17,8 @@ class Tree{
     stump.setAttribute("radius","0.25");
     this.obj.append( stump );
   
-    this.obj.setAttribute("position",{x:x, y:y, z:z});
-    scene.append( this.obj )
-
-
-
-
-
+    this.obj.setAttribute("position",{x:x,z:z});
+    scene.append( this.obj );
 
   }
   shrink(){
