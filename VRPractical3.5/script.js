@@ -2,11 +2,12 @@ let rnd = (l,u) => Math.random() * (u-l) + l
 let scene, camera, bullet ,trees = [];
 let ufos = [];
 let bullets = [];
+let s = 0, score;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
-
+  score = document.getElementById("score");
 
    window.onclick = ()=>{
     bullets.push(new Bullet());
@@ -34,6 +35,8 @@ window.addEventListener("DOMContentLoaded",function() {
 })
 
 function loop(){
+
+  score.setAttribute("value",`Score: ${s}`);
   /* Challenge
      Traverse the blocks and call the shrink function.  
      If dart hits a block, set the blocks shot variable to true.
@@ -45,6 +48,7 @@ function loop(){
   for(let tree of trees){
     for(let bullet of bullets ){
     if(bullet && distance (tree.obj, bullet.obj)<1){
+  
       tree.shrink();
     }
     }
@@ -56,6 +60,7 @@ function loop(){
     for(let bullet of bullets ){
     if(bullet && distance (ufo.obj,bullet.obj)<5){
       console.log(1)
+      s++
       ufo.disappear = true;
     }
     }
