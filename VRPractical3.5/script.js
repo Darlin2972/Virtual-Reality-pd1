@@ -7,8 +7,6 @@ window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
 
-  
-
 
    window.onclick = ()=>{
     bullets.push(new Bullet());
@@ -42,29 +40,30 @@ function loop(){
      Note: Explore the Block class for an understanding of the 
      above two tasks.
   */
+
+  
   for(let tree of trees){
+    for(let bullet of bullets ){
     if(bullet && distance (tree.obj, bullet.obj)<1){
       tree.shrink();
+    }
     }
   }
 
     for(let ufo of ufos){
       ufo.invade();
+
+    for(let bullet of bullets ){
     if(bullet && distance (ufo.obj,bullet.obj)<5){
       console.log(1)
       ufo.disappear = true;
-      
+    }
     }
   }
 
-for(let bullet of bullets){
- 
-  bullet.fly();
-}
 
-
-  if(bullet){
-    bullets.fly();
+     for(let bullet of bullets ){
+    bullet.fly();
   }
    window.requestAnimationFrame(loop);
 }
