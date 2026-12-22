@@ -1,6 +1,6 @@
 class Ufo{
 constructor(x,z){
-    this.obj = document.createElement("a-entity");
+    this.obj = document.createElement("a-box");
     this.disappear = false;
     this.d = 1;
     this.ds = -0.01;
@@ -33,7 +33,7 @@ constructor(x,z){
 invade(){
     if( this.disappear && this.d > 0){
       this.d += this.ds;
-      this.obj.setAttribute("opacity",{x:this.d,y:this.d,z:this.d});
+      this.obj.setAttribute("position","0 -100 0");
         }
     }
 }

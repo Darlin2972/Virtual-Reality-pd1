@@ -1,14 +1,24 @@
 let rnd = (l,u) => Math.random() * (u-l) + l
-let scene, camera, bullet, trees = [];
+let scene, camera, bullet ,trees = [];
 let ufos = [];
+let bullets = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
 
-  window.onclick = ()=>{
-    bullet = new Bullet();
+  
+
+
+   window.onclick = ()=>{
+    bullets.push(new Bullet());
   } 
+
+
+
+
+
+ 
   for(let i = 0; i < 20; i++){
     let x = rnd(-30,30);
     let z = rnd(-30,30);
@@ -33,18 +43,28 @@ function loop(){
      above two tasks.
   */
   for(let tree of trees){
-    if(bullet && distance (tree.obj,bullet.obj)<1){
+    if(bullet && distance (tree.obj, bullet.obj)<1){
       tree.shrink();
     }
   }
 
     for(let ufo of ufos){
-    if(bullet && distance (ufo.obj,bullet.obj)<1){
       ufo.invade();
+    if(bullet && distance (ufo.obj,bullet.obj)<5){
+      console.log(1)
+      ufo.disappear = true;
+      
     }
   }
+
+for(let bullet of bullets){
+ 
+  bullet.fly();
+}
+
+
   if(bullet){
-    bullet.fly();
+    bullets.fly();
   }
    window.requestAnimationFrame(loop);
 }
